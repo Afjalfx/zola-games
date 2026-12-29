@@ -93,6 +93,21 @@ export const GAMES = [
     loader: () => import('./games/tilepop.js'),
   },
   {
+    id: 'chess2d',
+    slug: 'chess2d',
+    title: 'Zola Chess',
+    category: 'Board',
+    tags: ['chess', '2d', 'board', 'strategy', 'classic', '2-player', 'ai', 'puzzle'],
+    eyebrow: 'CLASSIC 2D BOARD • 2-PLAYER & AI',
+    shortDesc: 'Classic 2D Chess with crisp vector pieces! Play locally with a friend or challenge the Zola AI — full rules including castling, en passant & promotion.',
+    controls: 'Click or Drag pieces to move • Z = Undo • F = Flip Board • M = Toggle 2-Player / vs AI • R = Restart',
+    about: 'Pure Canvas 2D chess engine with legal move highlights, check & checkmate detection, stalemate/draw rules, captured pieces tray, material count, move history, and instant alpha-beta AI.',
+    sizeLabel: '< 500 KB',
+    unit: 'wins',
+    colors: ['#10f0b8', '#739552', '#0d1522'],
+    loader: () => import('./games/chess2d.js?v=1'),
+  },
+  {
     id: 'botduel',
     slug: 'botduel',
     title: 'BotDuel',
@@ -109,4 +124,4 @@ export const GAMES = [
   },
 ];
 
-export const CATEGORIES = ['All', 'Driving', 'Racing', 'Physics', 'Puzzle', '2-Player'];
+export const CATEGORIES = ['All', 'Driving', 'Racing', 'Physics', 'Puzzle', 'Board', '2-Player'];
