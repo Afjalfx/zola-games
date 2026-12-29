@@ -1,4 +1,4 @@
-import { GAMES, CATEGORIES } from './catalog.js?v=5';
+import { GAMES, CATEGORIES } from './catalog.js?v=4';
 import {
   getBestScore,
   saveBestScore,
@@ -429,70 +429,6 @@ function drawGameArt(canvas, gameId, t = 0) {
       ctx.textBaseline = 'middle';
       ctx.fillText(String(n), x + size / 2, y + size / 2 + 1);
     });
-  } else if (gameId === 'chess2d') {
-    const bg = ctx.createLinearGradient(0, 0, w, h);
-    bg.addColorStop(0, '#0d1522');
-    bg.addColorStop(1, '#1a2736');
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, w, h);
-
-    // Classic 6x4 mini chessboard slice
-    const cols = 6;
-    const rows = 4;
-    const sq = Math.min(w / 7.2, h / 4.8);
-    const bw = cols * sq;
-    const bh = rows * sq;
-    const sx = (w - bw) / 2;
-    const sy = (h - bh) / 2;
-
-    ctx.fillStyle = '#2b241d';
-    ctx.beginPath();
-    ctx.roundRect(sx - 8, sy - 8, bw + 16, bh + 16, 12);
-    ctx.fill();
-
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        ctx.fillStyle = (r + c) % 2 === 0 ? '#ebecd0' : '#739552';
-        ctx.fillRect(sx + c * sq, sy + r * sq, sq, sq);
-      }
-    }
-
-    // Highlighted animated move square
-    const pulse = (Math.sin(t * 2.5) + 1) / 2;
-    ctx.fillStyle = `rgba(16, 240, 184, ${0.22 + pulse * 0.25})`;
-    ctx.fillRect(sx + 2 * sq, sy + 2 * sq, sq, sq);
-    ctx.fillStyle = 'rgba(246, 232, 102, 0.48)';
-    ctx.fillRect(sx + 3 * sq, sy + 1 * sq, sq, sq);
-
-    // Simple iconic silhouettes (King, Queen, Knight, Rook)
-    const glyphs = [
-      { ch: '♜', c: 0, r: 0, light: false },
-      { ch: '♞', c: 1, r: 0, light: false },
-      { ch: '♚', c: 3, r: 1, light: false },
-      { ch: '♟', c: 4, r: 1, light: false },
-      { ch: '♙', c: 1, r: 2, light: true },
-      { ch: '♕', c: 2, r: 2, light: true },
-      { ch: '♘', c: 4, r: 3, light: true },
-      { ch: '♔', c: 2, r: 3, light: true },
-    ];
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.font = `700 ${sq * 0.72}px "Segoe UI Symbol", "Apple Symbols", serif`;
-    for (const g of glyphs) {
-      const gx = sx + g.c * sq + sq / 2;
-      const gy = sy + g.r * sq + sq / 2 + 2;
-      ctx.fillStyle = g.light ? '#ffffff' : '#111827';
-      ctx.strokeStyle = g.light ? '#111827' : '#e2e8f0';
-      ctx.lineWidth = g.light ? 2 : 0.8;
-      ctx.strokeText(g.ch, gx, gy);
-      ctx.fillText(g.ch, gx, gy);
-    }
-
-    // Legal dot
-    ctx.fillStyle = 'rgba(15, 23, 42, 0.35)';
-    ctx.beginPath();
-    ctx.arc(sx + 3 * sq + sq / 2, sy + 2 * sq + sq / 2, sq * 0.16, 0, Math.PI * 2);
-    ctx.fill();
   } else if (gameId === 'botduel') {
     const bg = ctx.createRadialGradient(w / 2, h / 2, 16, w / 2, h / 2, w * 0.55);
     bg.addColorStop(0, '#231c33');
