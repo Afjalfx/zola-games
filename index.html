@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Zola — Instant browser gaming arcade. Fast, smooth, zero-download HTML5 games." />
+  <meta name="theme-color" content="#090b10" />
+  <title>Zola — Instant Arcade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=3d15" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./js/vendor/three.module.min.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <a href="#/" class="brand" aria-label="Zola Home">
+      <span class="brand-mark">
+        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" width="24" height="24">
+          <path d="M8 9.5H28L12.5 26.5H28" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="27" cy="9.5" r="2.5" fill="#10F0B8"/>
+        </svg>
+      </span>
+      <span class="brand-text">zola</span>
+      <span class="brand-badge">ARCADE</span>
+    </a>
+
+    <div class="search-wrap">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="M20 20L16.2 16.2" stroke-linecap="round"></path>
+      </svg>
+      <input id="searchInput" type="search" placeholder="Search games, tags..." autocomplete="off" />
+    </div>
+
+    <nav class="topbar-actions">
+      <button id="favFilterBtn" class="icon-pill" title="Saved Favorites" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+          <path d="M12 20.5s-7.5-4.7-9.5-9C1 8.2 3.2 4.5 7 4.5c2 0 3.7 1.1 5 2.7 1.3-1.6 3-2.7 5-2.7 3.8 0 6 3.7 4.5 7-2 4.3-9.5 9-9.5 9z" stroke-linejoin="round"/>
+        </svg>
+        <span class="pill-label">Saved</span>
+      </button>
+      <button id="soundToggleBtn" class="icon-btn" title="Toggle Sound" aria-label="Toggle Sound">
+        <svg id="soundOnIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+          <path d="M11 5L6 9H3v6h3l5 4V5z" stroke-linejoin="round"/>
+          <path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13" stroke-linecap="round"/>
+        </svg>
+        <svg id="soundOffIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" hidden>
+          <path d="M11 5L6 9H3v6h3l5 4V5z" stroke-linejoin="round"/>
+          <path d="M22 9l-6 6M16 9l6 6" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main id="app" class="main-container">
+    <!-- Home View -->
+    <section id="homeView" class="view active">
+      <!-- Spotlight Hero -->
+      <div class="hero-card" id="heroCard">
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="pulse-dot"></span>
+            <span id="heroTag">FEATURED LAUNCH</span>
+          </div>
+          <h1 id="heroTitle">PeakDrift</h1>
+          <p id="heroDesc">Balance a custom dune rover across wild canyon hills, nail mid-air flips, grab fuel cans, and chase endless distance.</p>
+          <div class="hero-meta">
+            <span id="heroGenre" class="meta-chip">Physics Driving</span>
+            <span id="heroSize" class="meta-chip">Instant • &lt; 1 MB</span>
+            <span id="heroBest" class="meta-chip accent-chip">Best: 0 m</span>
+          </div>
+          <div class="hero-actions">
+            <button id="heroPlayBtn" class="btn-primary">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M7 5v14l11-7z"/></svg>
+              Play Now
+            </button>
+            <button id="heroShuffleBtn" class="btn-ghost">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Next Game
+            </button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <canvas id="heroPreviewCanvas" width="520" height="300"></canvas>
+        </div>
+      </div>
+
+      <!-- Category Strip -->
+      <div class="filter-bar">
+        <div class="chip-row" id="categoryChips"></div>
+        <div class="stats-inline">
+          <span id="gamesCountLabel">7 instant games</span>
+          <span class="dot-sep">•</span>
+          <span>No downloads</span>
+        </div>
+      </div>
+
+      <!-- Recently Played (Dynamic) -->
+      <section id="recentSection" class="shelf" hidden>
+        <div class="shelf-head">
+          <h2>Recently Played</h2>
+          <button id="clearRecentBtn" class="link-btn">Clear</button>
+        </div>
+        <div id="recentGrid" class="cards-row"></div>
+      </section>
+
+      <!-- All Games Showcase -->
+      <section class="shelf">
+        <div class="shelf-head">
+          <h2 id="catalogTitle">Explore All Games</h2>
+        </div>
+        <div id="gamesGrid" class="games-grid"></div>
+        <div id="emptyState" class="empty-state" hidden>
+          <p>No games matched your filter.</p>
+          <button id="resetFilterBtn" class="btn-ghost">Show all 7 games</button>
+        </div>
+      </section>
+
+      <!-- Architecture Info Strip -->
+      <section class="arch-strip">
+        <div class="arch-card">
+          <span class="arch-kicker">01 • CLIENT-SIDE</span>
+          <h3>Instant Browser Load</h3>
+          <p>Every game runs purely on HTML5 Canvas &amp; Web Audio — zero heavy installers, tiny payload.</p>
+        </div>
+        <div class="arch-card">
+          <span class="arch-kicker">02 • CDN READY</span>
+          <h3>Built for Free Hosting</h3>
+          <p>Pre-configured for Cloudflare Pages &amp; Vercel with 1-year edge cache rules for static game bundles.</p>
+        </div>
+        <div class="arch-card">
+          <span class="arch-kicker">03 • SCALE LATER</span>
+          <h3>Upgrade Without Rewrite</h3>
+          <p>Swap <code>catalog.js</code> to Cloudflare R2 + Supabase when you scale to 1,000+ games and cloud leaderboards.</p>
+        </div>
+      </section>
+    </section>
+
+    <!-- Play View -->
+    <section id="playView" class="view">
+      <div class="play-topbar">
+        <button id="backHomeBtn" class="btn-ghost btn-sm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+            <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          All Games
+        </button>
+
+        <div class="play-title-group">
+          <h2 id="activeGameTitle">Game</h2>
+          <span id="activeGameBadge" class="meta-chip">Category</span>
+        </div>
+
+        <div class="play-controls">
+          <div class="score-pill">
+            <span class="score-label">SCORE</span>
+            <strong id="liveScoreVal">0</strong>
+          </div>
+          <div class="score-pill best-pill">
+            <span class="score-label">BEST</span>
+            <strong id="liveBestVal">0</strong>
+          </div>
+          <button id="favGameBtn" class="icon-btn" title="Save to Favorites" aria-label="Save to Favorites">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+              <path d="M12 20.5s-7.5-4.7-9.5-9C1 8.2 3.2 4.5 7 4.5c2 0 3.7 1.1 5 2.7 1.3-1.6 3-2.7 5-2.7 3.8 0 6 3.7 4.5 7-2 4.3-9.5 9-9.5 9z" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button id="restartGameBtn" class="icon-btn" title="Restart (R)" aria-label="Restart">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+              <path d="M3 12a9 9 0 103-6.7L3 8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M3 3v5h5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button id="fullscreenBtn" class="icon-btn" title="Fullscreen" aria-label="Fullscreen">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+              <path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="stageShell" class="stage-shell">
+        <canvas id="gameCanvas" width="960" height="540"></canvas>
+        <div id="gameOverlay" class="stage-overlay" hidden>
+          <div class="overlay-card">
+            <span id="overlayKicker" class="overlay-kicker">READY</span>
+            <h3 id="overlayTitle">PeakDrift</h3>
+            <p id="overlayText">Press Play to start.</p>
+            <button id="overlayActionBtn" class="btn-primary">Play</button>
+          </div>
+        </div>
+        <div id="touchControls" class="touch-controls" hidden></div>
+      </div>
+
+      <div class="play-footer">
+        <div class="controls-card">
+          <h4>Controls</h4>
+          <p id="activeGameControls"></p>
+        </div>
+        <div class="controls-card">
+          <h4>About</h4>
+          <p id="activeGameAbout"></p>
+        </div>
+        <div class="controls-card switcher-card">
+          <h4>Jump to Next</h4>
+          <div id="quickSwitchRow" class="quick-switch-row"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span><strong>zola</strong> arcade — v1.0 starter portal</span>
+    <span>7 original instant HTML5 &amp; Unity WebGL games • Zero downloads • Local high scores</span>
+  </footer>
+
+  <script type="module" src="./js/app.js?v=3d17"></script>
+</body>
+</html>
